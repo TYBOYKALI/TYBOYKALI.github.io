@@ -41,6 +41,27 @@ html[data-theme="dark"] figure.highlight pre,
 html[data-theme="dark"] pre > code { font-size: 16px; line-height: 1.7; }
 html[data-theme="dark"] ::selection { background: #168fc6 !important; color: #ffffff !important; }
 
+/* 加厚代码块底部的滚动条，并让滑块在深色背景上更明显。 */
+#article-container figure.highlight > :is(table, pre)::-webkit-scrollbar:horizontal {
+  height: 14px;
+}
+
+#article-container figure.highlight > :is(table, pre)::-webkit-scrollbar-thumb:horizontal {
+  background: #7d828b;
+  border-radius: 7px;
+}
+
+#article-container figure.highlight > :is(table, pre)::-webkit-scrollbar-thumb:horizontal:hover {
+  background: #a1a7b0;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  #article-container figure.highlight > :is(table, pre) {
+    scrollbar-width: auto;
+    scrollbar-color: #7d828b transparent;
+  }
+}
+
 /* 正文和页面融为一体，代码框与底色只保留轻微区分。 */
 html[data-theme="dark"] #post { background: #242528; box-shadow: none; }
 html[data-theme="dark"] #aside-content #card-toc .toc-content .toc-link.active { background: #168fc6 !important; }
