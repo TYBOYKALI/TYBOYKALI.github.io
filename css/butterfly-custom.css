@@ -26,6 +26,7 @@ html[data-theme="dark"] body :not(svg):not(path) { color: #ffffff !important; }
 html[data-theme="dark"] input::placeholder,
 html[data-theme="dark"] textarea::placeholder { color: #ffffff; opacity: 1; }
 html[data-theme="dark"] .tag-cloud-list > a { filter: none; }
+html[data-theme="dark"] img:not(.cover) { filter: none; }
 html[data-theme="dark"] .highlight,
 html[data-theme="dark"] pre,
 html[data-theme="dark"] code { background-color: #303135; }
