@@ -17,7 +17,8 @@
   var reopenPosition = null, reopenDrag = null;
   var states = { idle: {row: 0, count: 6}, waving: {row: 3, count: 4}, jumping: {row: 4, count: 5} };
   try {
-    collapsed = localStorage.getItem('freya-collapsed') === '1';
+    var preference = localStorage.getItem('freya-collapsed');
+    collapsed = preference === '1' || (preference === null && !!document.getElementById('post') && matchMedia('(max-width: 820px)').matches);
     var saved = JSON.parse(localStorage.getItem('freya-position'));
     if (saved && Number.isFinite(saved.x) && Number.isFinite(saved.y)) position = {x: clamp(saved.x, 0, 1), y: clamp(saved.y, 0, 1)};
     var savedReopen = JSON.parse(localStorage.getItem('freya-reopen-position'));

@@ -65,7 +65,6 @@ html[data-theme="dark"] ::selection { background: #168fc6 !important; color: #ff
 
 /* 正文和页面融为一体，代码框与底色只保留轻微区分。 */
 html[data-theme="dark"] #post { background: #242528; box-shadow: none; }
-html[data-theme="dark"] #aside-content #card-toc .toc-content .toc-link.active { background: #168fc6 !important; }
 
 /* 正文字号与代码块协调，播放器与页面灰色层次一致。 */
 html[data-theme="dark"] #article-container { font-size: 17px; line-height: 1.85; }
@@ -76,10 +75,6 @@ html[data-theme="dark"] #player-playlist {
   border-radius: 10px !important;
   box-shadow: 0 12px 28px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .13) !important;
 }
-html[data-theme="dark"] #music-player .player-btn:hover,
-html[data-theme="dark"] #player-playlist .pl-item:hover { background: #5a606a; border-color: #858b94; }
-html[data-theme="dark"] #music-player .player-btn.play-btn { background: #168fc6; border-color: #168fc6; }
-html[data-theme="dark"] #player-playlist .pl-item.active { background: #168fc6; border-left-color: #168fc6; }
 
 /* 首页蓝色取自头像背景。 */
 html[data-theme="dark"] #page-header.full_page { background-color: #168fc6; }
@@ -94,3 +89,14 @@ html[data-theme="dark"] #page-header #nav { text-shadow: 0 2px 5px rgba(0, 45, 8
 /* 纯色文章卡片不叠加主题默认的深色透明遮罩。 */
 html[data-theme="dark"] .pagination-related > div.cover { opacity: 1; }
 html[data-theme="dark"] .pagination-related:hover > div.cover { opacity: 1; }
+
+/* 正文图片加载时保留完整动画，蓝底填满两侧。 */
+#article-container img.image-loading {
+  display: block;
+  width: 100%;
+  height: clamp(150px, 35vw, 250px);
+  background: #0bb7fa url("../images/image-loading.gif") center / contain no-repeat;
+  color: transparent;
+  object-position: -10000px -10000px;
+  transition: none;
+}
